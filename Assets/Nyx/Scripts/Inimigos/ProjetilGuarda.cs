@@ -2,66 +2,73 @@ using UnityEngine;
 
 namespace Nyx
 {
-    /// <summary>
-    /// Projétil simples lançado pelo guarda armado.
-    /// </summary>
     public class ProjetilGuarda : MonoBehaviour
     {
-        MaintenanceLevel level;
-        Transform shooter;
-        Vector2 direction;
-        const float Speed = 8f;
-        const float MaxRange = 18f;
-        float remainingRange;
+        private MaintenanceLevel level;
+        private Transform atirador;
+        private Vector2 direcao;
+        private float velocidade = 8f;
+        private float alcanceRestante = 18f;
 
-        public void Initialize(MaintenanceLevel owner, Transform source, Vector2 start, Vector2 heading, Sprite sprite)
+        public void Initialize(MaintenanceLevel fase, Transform origem, Vector2 inicio, Vector2 sentido, Sprite sprite)
         {
-            level = owner;
-            shooter = source;
-            direction = heading.normalized;
-            remainingRange = MaxRange;
-            transform.position = start;
-            transform.right = direction;
+            level = fase;
+            atirador = origem;
+            direcao = sentido.normalized;
+            alcanceRestante = 18f;
+
+            transform.position = inicio;
+            transform.right = direcao;
             transform.localScale = Vector3.one * 1.25f;
 
-            var renderer = GetComponent<SpriteRenderer>();
-            if (renderer != null)
-                renderer.sprite = sprite;
+            SpriteRenderer renderizador = GetComponent<SpriteRenderer>();
+            if (renderizador != null)
+            {
+                renderizador.sprite = sprite;
+            }
         }
 
         void Update()
         {
-            if (level == null || level.player == null || remainingRange <= 0f)
+            if (level == null || level.player == null || alcanceRestante <= 0f)
             {
                 Destroy(gameObject);
                 return;
             }
 
-            float distance = Mathf.Min(Speed * Time.deltaTime, remainingRange);
-            Vector2 start = transform.position;
-            var hits = Physics2D.RaycastAll(start, direction, distance);
+            float distancia = Mathf.Min(velocidade * Time.deltaTime, alcanceRestante);
+            Vector2 inicio = transform.position;
+            RaycastHit2D[] acertos = Physics2D.RaycastAll(inicio, direcao, distancia);
 
-            foreach (var hit in hits)
+            for (int i = 0; i < acertos.Length; i++)
             {
-                if (hit.collider == null || hit.collider.isTrigger)
+                RaycastHit2D acerto = acertos[i];
+                if (acerto.collider == null || acerto.collider.isTrigger)
+                {
                     continue;
-
-                if (shooter != null && hit.collider.transform.IsChildOf(shooter))
+                }
+                if (atirador != null && acerto.collider.transform.IsChildOf(atirador))
+                {
                     continue;
+                }
 
-                var player = hit.collider.GetComponentInParent<Prisoner>();
-                if (player == level.player)
-                    level.Respawn();
+                Prisoner jogador = acerto.collider.GetComponentInParent<Prisoner>();
+                if (jogador == level.player)
+                {
+                    level.Respawn("Você foi atingido pelo guarda.");
+                }
 
-                // Paredes, caixas e o jogador encerram o projétil.
                 Destroy(gameObject);
                 return;
             }
 
-            transform.position = start + direction * distance;
-            remainingRange -= distance;
-            if (remainingRange <= 0f)
+            transform.position = inicio + direcao * distancia;
+            alcanceRestante -= distancia;
+
+            if (alcanceRestante <= 0f)
+            {
                 Destroy(gameObject);
+            }
         }
     }
 }

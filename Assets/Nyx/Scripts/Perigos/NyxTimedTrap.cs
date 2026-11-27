@@ -2,86 +2,96 @@ using UnityEngine;
 
 namespace Nyx
 {
-    /// <summary>
-    /// Alterna entre aviso, perigo ativo e pausa para dar ao jogador uma janela de passagem.
-    /// </summary>
     public class NyxTimedTrap : MonoBehaviour
     {
         public MaintenanceLevel level;
         public SpriteRenderer dangerSprite;
         public SpriteRenderer warningSprite;
         public Sprite[] dangerFrames;
-        public float warningSeconds = .55f;
-        public float activeSeconds = .85f;
+        public float warningSeconds = 0.55f;
+        public float activeSeconds = 0.85f;
         public float restSeconds = 2.2f;
         public float phaseOffset;
 
-        Collider2D dangerCollider;
-        Collider2D barrierCollider;
+        private Collider2D colisorPerigo;
+        private Collider2D colisorBarreira;
 
         void Awake()
         {
-            foreach (var collider in GetComponents<Collider2D>())
+            Collider2D[] colisores = GetComponents<Collider2D>();
+            for (int i = 0; i < colisores.Length; i++)
             {
-                if (collider.isTrigger)
-                    dangerCollider = collider;
+                if (colisores[i].isTrigger)
+                {
+                    colisorPerigo = colisores[i];
+                }
                 else
-                    barrierCollider = collider;
+                {
+                    colisorBarreira = colisores[i];
+                }
             }
 
-            if (dangerCollider != null)
-                dangerCollider.isTrigger = true;
+            if (colisorPerigo != null)
+            {
+                colisorPerigo.isTrigger = true;
+            }
         }
 
         void Update()
         {
-            float cycleLength = warningSeconds + activeSeconds + restSeconds;
-            float cycleTime = (Time.time + phaseOffset) % cycleLength;
-            bool warning = cycleTime >= restSeconds && cycleTime < restSeconds + warningSeconds;
-            bool active = cycleTime >= restSeconds + warningSeconds;
+            float cicloTotal = warningSeconds + activeSeconds + restSeconds;
+            float tempoCiclo = (Time.time + phaseOffset) % cicloTotal;
+            bool avisando = tempoCiclo >= restSeconds && tempoCiclo < restSeconds + warningSeconds;
+            bool ativo = tempoCiclo >= restSeconds + warningSeconds;
 
-            if (dangerCollider != null)
-                dangerCollider.enabled = active;
-
-            if (barrierCollider != null)
-                barrierCollider.enabled = active;
+            if (colisorPerigo != null)
+            {
+                colisorPerigo.enabled = ativo;
+            }
+            if (colisorBarreira != null)
+            {
+                colisorBarreira.enabled = ativo;
+            }
 
             if (dangerSprite != null)
             {
-                dangerSprite.enabled = active;
-                if (active && dangerFrames != null && dangerFrames.Length > 0)
+                dangerSprite.enabled = ativo;
+                if (ativo && dangerFrames != null && dangerFrames.Length > 0)
                 {
-                    int frame = Mathf.FloorToInt(Time.time * 10f) % dangerFrames.Length;
-                    dangerSprite.sprite = dangerFrames[frame];
+                    int quadro = Mathf.FloorToInt(Time.time * 10f) % dangerFrames.Length;
+                    dangerSprite.sprite = dangerFrames[quadro];
                 }
             }
 
             if (warningSprite != null)
             {
-                warningSprite.enabled = warning;
-                if (warning)
+                warningSprite.enabled = avisando;
+                if (avisando)
+                {
                     warningSprite.color = Color.Lerp(Color.white, Color.red, Mathf.PingPong(Time.time * 4f, 1f));
+                }
                 else
+                {
                     warningSprite.color = Color.white;
+                }
             }
         }
 
-        void OnTriggerEnter2D(Collider2D other)
+        void OnTriggerEnter2D(Collider2D outro)
         {
-            HurtPlayer(other);
+            VerificarDano(outro);
         }
 
-        void OnTriggerStay2D(Collider2D other)
+        void OnTriggerStay2D(Collider2D outro)
         {
-            HurtPlayer(other);
+            VerificarDano(outro);
         }
 
-        void HurtPlayer(Collider2D other)
+        void VerificarDano(Collider2D outro)
         {
-            if (dangerCollider != null && dangerCollider.enabled && level != null
-                && other.GetComponentInParent<Prisoner>() == level.player)
+            if (colisorPerigo != null && colisorPerigo.enabled && level != null && outro.GetComponentInParent<Prisoner>() == level.player)
             {
-                level.Respawn();
+                level.Respawn("A armadilha atingiu você.");
             }
         }
     }

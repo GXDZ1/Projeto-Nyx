@@ -2,27 +2,35 @@ using UnityEngine;
 
 namespace Nyx
 {
-    /// <summary>
-    /// Região perigosa usada, por exemplo, sob um vão com ácido.
-    /// </summary>
     public class NyxDamageZone : MonoBehaviour
     {
         public MaintenanceLevel level;
         public string deathMessage = "Você caiu no ácido.";
-        Collider2D zone;
+
+        private Collider2D zona;
 
         void Awake()
         {
-            zone = GetComponent<Collider2D>();
+            zona = GetComponent<Collider2D>();
         }
 
         void FixedUpdate()
         {
-            var player = level != null ? level.player : null;
-            if (player == null || !player.body.simulated || zone == null || !zone.enabled)
+            if (level == null || level.player == null || zona == null || !zona.enabled)
+            {
                 return;
-            if (player.bodyCollider != null && zone.bounds.Intersects(player.bodyCollider.bounds))
+            }
+
+            Prisoner jogador = level.player;
+            if (!jogador.body.simulated || jogador.bodyCollider == null)
+            {
+                return;
+            }
+
+            if (zona.bounds.Intersects(jogador.bodyCollider.bounds))
+            {
                 level.Respawn(deathMessage);
+            }
         }
     }
 }

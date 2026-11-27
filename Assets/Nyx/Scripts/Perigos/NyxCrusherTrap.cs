@@ -2,9 +2,6 @@ using UnityEngine;
 
 namespace Nyx
 {
-    /// <summary>
-    /// Esmagador que avisa, desce, espera e volta para cima em ciclos.
-    /// </summary>
     public class NyxCrusherTrap : MonoBehaviour
     {
         public MaintenanceLevel level;
@@ -12,37 +9,39 @@ namespace Nyx
         public SpriteRenderer rod;
         public float rodAnchorY;
         public float topY = 3.6f;
-        public float bottomY = .55f;
+        public float bottomY = 0.55f;
         public float restSeconds = 1.8f;
-        public float warningSeconds = .55f;
-        public float dropSeconds = .3f;
-        public float holdSeconds = .48f;
-        public float riseSeconds = .36f;
+        public float warningSeconds = 0.55f;
+        public float dropSeconds = 0.3f;
+        public float holdSeconds = 0.48f;
+        public float riseSeconds = 0.36f;
         public float phaseOffset;
 
-        Collider2D dangerCollider;
-        bool isDangerous;
+        private Collider2D colisorPerigo;
+        private bool ativo;
 
         void Awake()
         {
-            dangerCollider = GetComponent<Collider2D>();
-            if (dangerCollider != null)
-                dangerCollider.isTrigger = true;
-            UpdateRod();
+            colisorPerigo = GetComponent<Collider2D>();
+            if (colisorPerigo != null)
+            {
+                colisorPerigo.isTrigger = true;
+            }
+            AtualizarHaste();
         }
 
         void Update()
         {
-            float cycleLength = restSeconds + warningSeconds + dropSeconds + holdSeconds + riseSeconds;
-            float timeInCycle = (Time.time + phaseOffset) % cycleLength;
+            float cicloTotal = restSeconds + warningSeconds + dropSeconds + holdSeconds + riseSeconds;
+            float tempoCiclo = (Time.time + phaseOffset) % cicloTotal;
             float y = topY;
-            isDangerous = false;
+            ativo = false;
 
-            if (timeInCycle < restSeconds)
+            if (tempoCiclo < restSeconds)
             {
-                HideWarning();
+                EsconderAviso();
             }
-            else if (timeInCycle < restSeconds + warningSeconds)
+            else if (tempoCiclo < restSeconds + warningSeconds)
             {
                 if (warningLight != null)
                 {
@@ -50,69 +49,78 @@ namespace Nyx
                     warningLight.color = Color.Lerp(Color.white, Color.red, Mathf.PingPong(Time.time * 5f, 1f));
                 }
             }
-            else if (timeInCycle < restSeconds + warningSeconds + dropSeconds)
+            else if (tempoCiclo < restSeconds + warningSeconds + dropSeconds)
             {
-                float dropProgress = (timeInCycle - restSeconds - warningSeconds) / dropSeconds;
-                dropProgress = Mathf.Clamp01(dropProgress);
-                y = Mathf.Lerp(topY, bottomY, dropProgress * dropProgress);
-                isDangerous = true;
-                HideWarning();
+                float progresso = Mathf.Clamp01((tempoCiclo - restSeconds - warningSeconds) / dropSeconds);
+                y = Mathf.Lerp(topY, bottomY, progresso * progresso);
+                ativo = true;
+                EsconderAviso();
             }
-            else if (timeInCycle < restSeconds + warningSeconds + dropSeconds + holdSeconds)
+            else if (tempoCiclo < restSeconds + warningSeconds + dropSeconds + holdSeconds)
             {
                 y = bottomY;
-                isDangerous = true;
-                HideWarning();
+                ativo = true;
+                EsconderAviso();
             }
             else
             {
-                float riseStart = restSeconds + warningSeconds + dropSeconds + holdSeconds;
-                float riseProgress = (timeInCycle - riseStart) / riseSeconds;
-                y = Mathf.SmoothStep(bottomY, topY, riseProgress);
-                isDangerous = riseProgress < .7f;
-                HideWarning();
+                float inicioSubida = restSeconds + warningSeconds + dropSeconds + holdSeconds;
+                float progressoSubida = (tempoCiclo - inicioSubida) / riseSeconds;
+                y = Mathf.Lerp(bottomY, topY, progressoSubida);
+                ativo = progressoSubida < 0.7f;
+                EsconderAviso();
             }
+
             transform.position = new Vector3(transform.position.x, y, transform.position.z);
-            UpdateRod();
-            if (dangerCollider != null)
-                dangerCollider.enabled = isDangerous;
+            AtualizarHaste();
+
+            if (colisorPerigo != null)
+            {
+                colisorPerigo.enabled = ativo;
+            }
         }
 
-        void UpdateRod()
+        void AtualizarHaste()
         {
             if (rod == null || rod.sprite == null)
+            {
                 return;
+            }
 
-            float headTop = transform.position.y + .42f;
-            float length = Mathf.Max(.02f, rodAnchorY - headTop);
-            rod.transform.position = new Vector3(transform.position.x, rodAnchorY - length * .5f, transform.position.z);
-            Vector3 scale = rod.transform.localScale;
-            rod.transform.localScale = new Vector3(scale.x, length / rod.sprite.bounds.size.y, scale.z);
+            float topoCabeca = transform.position.y + 0.42f;
+            float comprimento = Mathf.Max(0.02f, rodAnchorY - topoCabeca);
+            rod.transform.position = new Vector3(transform.position.x, rodAnchorY - comprimento * 0.5f, transform.position.z);
+
+            Vector3 escala = rod.transform.localScale;
+            rod.transform.localScale = new Vector3(escala.x, comprimento / rod.sprite.bounds.size.y, escala.z);
         }
 
-        void HideWarning()
+        void EsconderAviso()
         {
             if (warningLight == null)
+            {
                 return;
-
+            }
             warningLight.enabled = false;
             warningLight.color = Color.white;
         }
 
-        void OnTriggerEnter2D(Collider2D other)
+        void OnTriggerEnter2D(Collider2D outro)
         {
-            HurtPlayer(other);
+            VerificarDano(outro);
         }
 
-        void OnTriggerStay2D(Collider2D other)
+        void OnTriggerStay2D(Collider2D outro)
         {
-            HurtPlayer(other);
+            VerificarDano(outro);
         }
 
-        void HurtPlayer(Collider2D other)
+        void VerificarDano(Collider2D outro)
         {
-            if (isDangerous && level != null && other.GetComponentInParent<Prisoner>() == level.player)
+            if (ativo && level != null && outro.GetComponentInParent<Prisoner>() == level.player)
+            {
                 level.Respawn("O esmagador pegou você. Espere a haste subir antes de passar.");
+            }
         }
     }
 }

@@ -2,54 +2,57 @@ using UnityEngine;
 
 namespace Nyx
 {
-    /// <summary>
-    /// Ajusta a física de uma caixa que o jogador consegue empurrar.
-    /// </summary>
     public class NyxCrate : MonoBehaviour
     {
-        static PhysicsMaterial2D crateMaterial;
-        Rigidbody2D crateBody;
-        Collider2D crateCollider;
-        PortalPad previousExit;
-        float availableAt;
-        float pushingUntil;
-        float pushDirection;
+        private static PhysicsMaterial2D materialCaixa;
+        private Rigidbody2D rigCaixa;
+        private Collider2D colisorCaixa;
+        private PortalPad saidaAnterior;
+        private float disponivelEm;
+        private float empurrandoAte;
+        private float direcaoEmpurrao;
 
-        public Rigidbody2D Body => crateBody;
-        public Collider2D Collider => crateCollider;
+        public Rigidbody2D Body
+        {
+            get { return rigCaixa; }
+        }
+
+        public Collider2D Collider
+        {
+            get { return colisorCaixa; }
+        }
 
         void Awake()
         {
-            crateBody = GetComponent<Rigidbody2D>();
-            if (crateBody == null)
-                crateBody = gameObject.AddComponent<Rigidbody2D>();
-            crateCollider = GetComponent<Collider2D>();
-
-            crateBody.bodyType = RigidbodyType2D.Dynamic;
-            crateBody.mass = 1.4f;
-            crateBody.gravityScale = 2f;
-            crateBody.constraints = RigidbodyConstraints2D.FreezeRotation;
-            crateBody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            crateBody.interpolation = RigidbodyInterpolation2D.Interpolate;
-            crateBody.linearDamping = 2.6f;
-            crateBody.angularDamping = 1f;
-
-            if (crateMaterial == null)
+            rigCaixa = GetComponent<Rigidbody2D>();
+            if (rigCaixa == null)
             {
-                crateMaterial = new PhysicsMaterial2D("Nyx crate friction")
-                {
-                    friction = .72f,
-                    bounciness = 0f
-                };
+                rigCaixa = gameObject.AddComponent<Rigidbody2D>();
+            }
+            colisorCaixa = GetComponent<Collider2D>();
+
+            rigCaixa.bodyType = RigidbodyType2D.Dynamic;
+            rigCaixa.mass = 1.4f;
+            rigCaixa.gravityScale = 2f;
+            rigCaixa.constraints = RigidbodyConstraints2D.FreezeRotation;
+            rigCaixa.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            rigCaixa.interpolation = RigidbodyInterpolation2D.Interpolate;
+            rigCaixa.linearDamping = 2.6f;
+            rigCaixa.angularDamping = 1f;
+
+            if (materialCaixa == null)
+            {
+                materialCaixa = new PhysicsMaterial2D("AtritoCaixaNyx");
+                materialCaixa.friction = 0.72f;
+                materialCaixa.bounciness = 0f;
             }
 
-            // Todas as faces da caixa usam atrito e colisão sólida.
-            var boxColliders = GetComponents<BoxCollider2D>();
-            foreach (var box in boxColliders)
+            BoxCollider2D[] colisores = GetComponents<BoxCollider2D>();
+            for (int i = 0; i < colisores.Length; i++)
             {
-                box.isTrigger = false;
-                box.edgeRadius = .02f;
-                box.sharedMaterial = crateMaterial;
+                colisores[i].isTrigger = false;
+                colisores[i].edgeRadius = 0.02f;
+                colisores[i].sharedMaterial = materialCaixa;
             }
 
             gameObject.layer = 8;
@@ -57,61 +60,76 @@ namespace Nyx
 
         void FixedUpdate()
         {
-            if (crateBody == null)
-                return;
-
-            // Limita a velocidade para a caixa não disparar ao ser empurrada.
-            Vector2 velocity = crateBody.linearVelocity;
-            velocity.x = Mathf.Clamp(velocity.x, -3.5f, 3.5f);
-
-            if (Mathf.Abs(velocity.x) < .035f)
-                velocity.x = 0;
-
-            crateBody.linearVelocity = velocity;
-        }
-
-        public void Push(float direction)
-        {
-            if (crateBody == null || Mathf.Abs(direction) < .01f)
-                return;
-
-            pushDirection = Mathf.Sign(direction);
-            pushingUntil = Time.time + .14f;
-            crateBody.WakeUp();
-            crateBody.AddForce(Vector2.right * Mathf.Sign(direction) * 24f, ForceMode2D.Force);
-        }
-
-        public bool CanEnterPortal(PortalPad source)
-        {
-            if (crateBody == null || crateCollider == null || Time.time < availableAt)
-                return false;
-
-            if (previousExit != null)
+            if (rigCaixa == null)
             {
-                var trigger = previousExit.GetComponent<Collider2D>();
-                if (trigger.enabled && trigger.bounds.Intersects(crateCollider.bounds))
-                    return false;
-                previousExit = null;
+                return;
             }
 
-            Vector2 normal = source.normal;
-            if (Vector2.Dot((Vector2)crateCollider.bounds.center - (Vector2)source.transform.position, normal) < 0f)
-                return false;
+            Vector2 velocidade = rigCaixa.linearVelocity;
+            velocidade.x = Mathf.Clamp(velocidade.x, -3.5f, 3.5f);
 
-            return Vector2.Dot(crateBody.linearVelocity, normal) < -.05f
-                || (normal.y > .7f && crateBody.linearVelocity.y <= .05f)
-                || (Time.time < pushingUntil && pushDirection * normal.x < -.5f);
+            if (Mathf.Abs(velocidade.x) < 0.035f)
+            {
+                velocidade.x = 0f;
+            }
+
+            rigCaixa.linearVelocity = velocidade;
         }
 
-        public void ExitPortal(PortalPad destination, Vector2 point, Vector2 velocity)
+        public void Push(float direcao)
         {
-            previousExit = destination;
-            availableAt = Time.time + .6f;
-            pushingUntil = 0f;
-            crateBody.position = point;
-            transform.position = new Vector3(point.x, point.y, transform.position.z);
-            crateBody.linearVelocity = velocity;
-            crateBody.WakeUp();
+            if (rigCaixa == null || Mathf.Abs(direcao) < 0.01f)
+            {
+                return;
+            }
+
+            direcaoEmpurrao = Mathf.Sign(direcao);
+            empurrandoAte = Time.time + 0.14f;
+            rigCaixa.WakeUp();
+            rigCaixa.AddForce(Vector2.right * direcaoEmpurrao * 24f, ForceMode2D.Force);
+        }
+
+        public bool CanEnterPortal(PortalPad origem)
+        {
+            if (rigCaixa == null || colisorCaixa == null || Time.time < disponivelEm)
+            {
+                return false;
+            }
+
+            if (saidaAnterior != null)
+            {
+                Collider2D gatilho = saidaAnterior.GetComponent<Collider2D>();
+                if (gatilho != null && gatilho.enabled && gatilho.bounds.Intersects(colisorCaixa.bounds))
+                {
+                    return false;
+                }
+                saidaAnterior = null;
+            }
+
+            Vector2 normal = origem.normal;
+            Vector2 distancia = (Vector2)colisorCaixa.bounds.center - (Vector2)origem.transform.position;
+            if (Vector2.Dot(distancia, normal) < 0f)
+            {
+                return false;
+            }
+
+            bool entrandoPorVelocidade = Vector2.Dot(rigCaixa.linearVelocity, normal) < -0.05f;
+            bool caindoNoChao = normal.y > 0.7f && rigCaixa.linearVelocity.y <= 0.05f;
+            bool sendoEmpurrada = Time.time < empurrandoAte && (direcaoEmpurrao * normal.x) < -0.5f;
+
+            return entrandoPorVelocidade || caindoNoChao || sendoEmpurrada;
+        }
+
+        public void ExitPortal(PortalPad destino, Vector2 ponto, Vector2 velocidade)
+        {
+            saidaAnterior = destino;
+            disponivelEm = Time.time + 0.6f;
+            empurrandoAte = 0f;
+
+            rigCaixa.position = ponto;
+            transform.position = new Vector3(ponto.x, ponto.y, transform.position.z);
+            rigCaixa.linearVelocity = velocidade;
+            rigCaixa.WakeUp();
         }
     }
 }
