@@ -1847,7 +1847,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 21117018}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2108,7 +2108,6 @@ GameObject:
   m_Component:
   - component: {fileID: 25088778}
   - component: {fileID: 25088780}
-  - component: {fileID: 25088779}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -2131,27 +2130,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &25088779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 25088777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 25088780}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &25088780
 SpriteRenderer:
   serializedVersion: 3
@@ -3154,7 +3132,6 @@ GameObject:
   m_Component:
   - component: {fileID: 39443077}
   - component: {fileID: 39443079}
-  - component: {fileID: 39443078}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -3177,27 +3154,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &39443078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 39443076}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 39443079}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &39443079
 SpriteRenderer:
   serializedVersion: 3
@@ -3268,7 +3224,6 @@ GameObject:
   m_Component:
   - component: {fileID: 42341727}
   - component: {fileID: 42341729}
-  - component: {fileID: 42341728}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -3291,27 +3246,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &42341728
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 42341726}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 42341729}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &42341729
 SpriteRenderer:
   serializedVersion: 3
@@ -4118,7 +4052,6 @@ GameObject:
   m_Component:
   - component: {fileID: 54937942}
   - component: {fileID: 54937944}
-  - component: {fileID: 54937943}
   m_Layer: 0
   m_Name: alarme_on
   m_TagString: Untagged
@@ -4141,23 +4074,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &54937943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 54937941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 54937944}
-  frames:
-  - {fileID: 21300000, guid: d54c0b6778a6cc14ca3e086f70914c5c, type: 3}
-  - {fileID: 21300000, guid: 99df99c6ceca0df40995251c3f0618a7, type: 3}
-  fps: 2
 --- !u!212 &54937944
 SpriteRenderer:
   serializedVersion: 3
@@ -7936,10 +7852,9 @@ GameObject:
   - component: {fileID: 119167802}
   - component: {fileID: 119167801}
   - component: {fileID: 119167800}
-  - component: {fileID: 119167799}
   m_Layer: 8
   m_Name: superficie_portal_grande
-  m_TagString: Untagged
+  m_TagString: PlacaPortal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7959,39 +7874,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &119167799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 119167797}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6f95c2dea4a6e4a83f95faa0109214, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.PortalSurface
-  collider2D: {fileID: 119167802}
-  solidCollider: {fileID: 119167803}
-  portalFrameColliders:
-  - {fileID: 119167801}
-  - {fileID: 119167800}
-  fixedNormal: {x: 0, y: -1}
-  snapToEdge: 0
-  placedPortal: {fileID: 0}
-  violetPortal: {fileID: 0}
-  greenPortal: {fileID: 0}
-  purpleFrames:
-  - {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  - {fileID: 21300000, guid: af3227f02b7d3fa4aa05c5019812cd5d, type: 3}
-  - {fileID: 21300000, guid: 2bfb828800aa6754b9995516191cbabc, type: 3}
-  - {fileID: 21300000, guid: 9c7ee1f6d7b92304db4f20301f4ba540, type: 3}
-  greenFrames:
-  - {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
-  - {fileID: 21300000, guid: 806a5819b7bf4b642b731e431b45d365, type: 3}
-  - {fileID: 21300000, guid: 510efbb5a3a673040a866c784c704dab, type: 3}
-  - {fileID: 21300000, guid: c674744722478164397a16ea4e4b4c72, type: 3}
-  enabledSurface: 1
 --- !u!61 &119167800
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8522,44 +8404,13 @@ GameObject:
   m_Component:
   - component: {fileID: 126005130}
   - component: {fileID: 126005131}
-  - component: {fileID: 126005129}
   m_Layer: 9
   m_Name: Painel de portal 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &126005129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 126005128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57abc9e1f1676fc448b201da686dcc65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.PortalPad
-  level: {fileID: 640858551}
-  glow: {fileID: 527746946}
-  core: {fileID: 678045854}
-  caption: {fileID: 1842313580}
-  purpleFrames:
-  - {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  - {fileID: 21300000, guid: af3227f02b7d3fa4aa05c5019812cd5d, type: 3}
-  - {fileID: 21300000, guid: 2bfb828800aa6754b9995516191cbabc, type: 3}
-  - {fileID: 21300000, guid: 9c7ee1f6d7b92304db4f20301f4ba540, type: 3}
-  greenFrames:
-  - {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
-  - {fileID: 21300000, guid: 806a5819b7bf4b642b731e431b45d365, type: 3}
-  - {fileID: 21300000, guid: 510efbb5a3a673040a866c784c704dab, type: 3}
-  - {fileID: 21300000, guid: c674744722478164397a16ea4e4b4c72, type: 3}
-  pixelArt: 1
-  runtimeSpawned: 0
-  surfaceOwner: {fileID: 0}
-  normal: {x: -1, y: 0}
+  m_IsActive: 0
 --- !u!4 &126005130
 Transform:
   m_ObjectHideFlags: 0
@@ -15279,7 +15130,7 @@ GameObject:
   - component: {fileID: 248898467}
   m_Layer: 0
   m_Name: Fire pit
-  m_TagString: Untagged
+  m_TagString: Perigo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15341,12 +15192,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 248898465}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
+  m_Script: {fileID: 11500000, guid: 11110000111100001111000011110005, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 0}
-  level: {fileID: 640858551}
-  frames: []
+  m_EditorClassIdentifier: Assembly-CSharp::Perigo
+  alternar: 0
+  tempo: 2
 --- !u!61 &248898468
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -17946,44 +17796,13 @@ GameObject:
   m_Component:
   - component: {fileID: 286300386}
   - component: {fileID: 286300387}
-  - component: {fileID: 286300385}
   m_Layer: 9
   m_Name: Painel de portal 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &286300385
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 286300384}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57abc9e1f1676fc448b201da686dcc65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.PortalPad
-  level: {fileID: 640858551}
-  glow: {fileID: 1969186474}
-  core: {fileID: 691262292}
-  caption: {fileID: 1552104547}
-  purpleFrames:
-  - {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  - {fileID: 21300000, guid: af3227f02b7d3fa4aa05c5019812cd5d, type: 3}
-  - {fileID: 21300000, guid: 2bfb828800aa6754b9995516191cbabc, type: 3}
-  - {fileID: 21300000, guid: 9c7ee1f6d7b92304db4f20301f4ba540, type: 3}
-  greenFrames:
-  - {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
-  - {fileID: 21300000, guid: 806a5819b7bf4b642b731e431b45d365, type: 3}
-  - {fileID: 21300000, guid: 510efbb5a3a673040a866c784c704dab, type: 3}
-  - {fileID: 21300000, guid: c674744722478164397a16ea4e4b4c72, type: 3}
-  pixelArt: 1
-  runtimeSpawned: 0
-  surfaceOwner: {fileID: 0}
-  normal: {x: -1, y: 0}
+  m_IsActive: 0
 --- !u!4 &286300386
 Transform:
   m_ObjectHideFlags: 0
@@ -24318,10 +24137,9 @@ GameObject:
   - component: {fileID: 394933097}
   - component: {fileID: 394933096}
   - component: {fileID: 394933095}
-  - component: {fileID: 394933094}
   m_Layer: 8
   m_Name: superficie_portal_grande
-  m_TagString: Untagged
+  m_TagString: PlacaPortal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24341,39 +24159,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &394933094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394933092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d6f95c2dea4a6e4a83f95faa0109214, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.PortalSurface
-  collider2D: {fileID: 394933097}
-  solidCollider: {fileID: 394933098}
-  portalFrameColliders:
-  - {fileID: 394933096}
-  - {fileID: 394933095}
-  fixedNormal: {x: 0, y: 1}
-  snapToEdge: 0
-  placedPortal: {fileID: 0}
-  violetPortal: {fileID: 0}
-  greenPortal: {fileID: 0}
-  purpleFrames:
-  - {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  - {fileID: 21300000, guid: af3227f02b7d3fa4aa05c5019812cd5d, type: 3}
-  - {fileID: 21300000, guid: 2bfb828800aa6754b9995516191cbabc, type: 3}
-  - {fileID: 21300000, guid: 9c7ee1f6d7b92304db4f20301f4ba540, type: 3}
-  greenFrames:
-  - {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
-  - {fileID: 21300000, guid: 806a5819b7bf4b642b731e431b45d365, type: 3}
-  - {fileID: 21300000, guid: 510efbb5a3a673040a866c784c704dab, type: 3}
-  - {fileID: 21300000, guid: c674744722478164397a16ea4e4b4c72, type: 3}
-  enabledSurface: 1
 --- !u!61 &394933095
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -29418,7 +29203,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &479017234
 Transform:
   m_ObjectHideFlags: 0
@@ -31160,7 +30945,6 @@ GameObject:
   m_Component:
   - component: {fileID: 512035413}
   - component: {fileID: 512035415}
-  - component: {fileID: 512035414}
   m_Layer: 0
   m_Name: alarme_on
   m_TagString: Untagged
@@ -31183,23 +30967,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &512035414
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 512035412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 512035415}
-  frames:
-  - {fileID: 21300000, guid: d54c0b6778a6cc14ca3e086f70914c5c, type: 3}
-  - {fileID: 21300000, guid: 99df99c6ceca0df40995251c3f0618a7, type: 3}
-  fps: 2
 --- !u!212 &512035415
 SpriteRenderer:
   serializedVersion: 3
@@ -32564,7 +32331,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &539547277
 SpriteRenderer:
   serializedVersion: 3
@@ -33754,7 +33521,6 @@ GameObject:
   m_Component:
   - component: {fileID: 569676767}
   - component: {fileID: 569676769}
-  - component: {fileID: 569676768}
   m_Layer: 0
   m_Name: ventilador_0
   m_TagString: Untagged
@@ -33777,24 +33543,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 204936535}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &569676768
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 569676766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 569676769}
-  frames:
-  - {fileID: 21300000, guid: a725500a92fcbac49be0e7b8ce1c3466, type: 3}
-  - {fileID: 21300000, guid: d6a37925fb4e5d84a8b78851a37ed8e5, type: 3}
-  - {fileID: 21300000, guid: 8103f7327d2503949b876f046de62432, type: 3}
-  fps: 6
 --- !u!212 &569676769
 SpriteRenderer:
   serializedVersion: 3
@@ -37269,8 +37017,6 @@ GameObject:
   m_Component:
   - component: {fileID: 640858552}
   - component: {fileID: 640858551}
-  - component: {fileID: 640858553}
-  - component: {fileID: 640858554}
   m_Layer: 0
   m_Name: "Fase \u2014 manuten\xE7\xE3o"
   m_TagString: Untagged
@@ -37287,53 +37033,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 640858550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a02cd136837f76f488c5116151c42850, type: 3}
+  m_Script: {fileID: 11500000, guid: 11110000111100001111000011110001, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.MaintenanceLevel
-  player: {fileID: 1331098969}
-  gameCamera: {fileID: 131437719}
-  pads:
-  - {fileID: 126005129}
-  - {fileID: 286300385}
-  energyCell: {fileID: 699193946}
-  handCell: {fileID: 556499622}
-  socket: {fileID: 1298386274}
-  exit: {fileID: 1066185261}
-  securityDoor: {fileID: 208419152}
-  doorRenderer: {fileID: 208419154}
-  closedDoorSprite: {fileID: 21300000, guid: 7ac85cb513b0f1e4eaf75746e09ffd09, type: 3}
-  openDoorSprite: {fileID: 21300000, guid: 397bfc53e1550db4884f9e2dca5737fc, type: 3}
-  weaponBulletSprite: {fileID: 21300000, guid: b5da4abc0633c74449279a090a13c3e9, type: 3}
-  energyCellSprite: {fileID: 21300000, guid: 81a050b920cfaf649abb64caa71750f7, type: 3}
-  weaponPickup: {fileID: 0}
-  socketIndicator: {fileID: 539547277}
-  boltSprite: {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  purplePortalFrames:
-  - {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
-  - {fileID: 21300000, guid: af3227f02b7d3fa4aa05c5019812cd5d, type: 3}
-  - {fileID: 21300000, guid: 2bfb828800aa6754b9995516191cbabc, type: 3}
-  - {fileID: 21300000, guid: 9c7ee1f6d7b92304db4f20301f4ba540, type: 3}
-  greenPortalFrames:
-  - {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
-  - {fileID: 21300000, guid: 806a5819b7bf4b642b731e431b45d365, type: 3}
-  - {fileID: 21300000, guid: 510efbb5a3a673040a866c784c704dab, type: 3}
-  - {fileID: 21300000, guid: c674744722478164397a16ea4e4b4c72, type: 3}
-  powerOn: 0
-  completed: 0
-  checkpointReached: 0
-  phaseTwo: 0
-  weaponUnlocked: 0
-  firearmMode: 0
-  inventario: {fileID: 640858554}
-  cameraMinX: -2
-  cameraMaxX: 86
-  cameraRoom:
-    serializedVersion: 2
-    x: -2.5
-    y: -4
-    width: 89.5
-    height: 16.2
-  falls: 0
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  jogador: {fileID: 1331098969}
+  cameraJogo: {fileID: 131437719}
+  proximaFase: Fuga_02
+  celulaEnergia: {fileID: 699193945}
+  terminal: {fileID: 1298386274}
+  portaSaida: {fileID: 1066185261}
+  portaRenderer: {fileID: 208419154}
+  spritePortaAberta: {fileID: 21300000, guid: 397bfc53e1550db4884f9e2dca5737fc, type: 3}
+  pistolaItem: {fileID: 0}
+  spritePortalRoxo: {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
+  spritePortalVerde: {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
+  spriteTiro: {fileID: 21300000, guid: b5da4abc0633c74449279a090a13c3e9, type: 3}
+  portalRoxoPrefab: {fileID: 0}
+  portalVerdePrefab: {fileID: 0}
+  tiroPrefab: {fileID: 0}
+  textoStatus: {fileID: 0}
+  energiaLigada: 0
+  temCelula: 0
+  temPistola: 0
+  seguirVertical: 0
+  limiteQueda: -3
 --- !u!4 &640858552
 Transform:
   m_ObjectHideFlags: 0
@@ -37349,157 +37072,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &640858553
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640858550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a31dfb16ca4f5e903c59d3db36c94d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.TutorialPercurso
-  fase: {fileID: 640858551}
-  trechos:
-  - inicio: -2.5
-    fim: 14
-    setor: "SA\xCDDA DO DUTO"
-    titulo: De volta ao corredor
-    dica: Use <b>A</b> e <b>D</b> ou as setas para andar. Siga as luzes da oficina.
-    assunto: 0
-    quadros:
-    - {fileID: 2800000, guid: 293ee0bdabf7e904084312f3e4e142c0, type: 3}
-    - {fileID: 2800000, guid: 398680a2b5ca0ea4ca907bf3bbc0672c, type: 3}
-    - {fileID: 2800000, guid: 426be74db7836444189d83d9251af4a6, type: 3}
-    - {fileID: 2800000, guid: c8f5e5046e6a26b48bace861b8332d88, type: 3}
-    - {fileID: 2800000, guid: be709372f5456ac469bdc2f15719d402, type: 3}
-    - {fileID: 2800000, guid: 979507f145f9d7847a38139eba706ee1, type: 3}
-    - {fileID: 2800000, guid: e0dae1d1a715b5e4cac0948a03cfc9bf, type: 3}
-    - {fileID: 2800000, guid: 8b420b9afbb140a42a491ad8a765f28e, type: 3}
-    - {fileID: 2800000, guid: ec55480158dfcb940873c20d9031dc7c, type: 3}
-    - {fileID: 2800000, guid: afa52bd60c00b134ab3fbfb89d3a6a80, type: 3}
-    - {fileID: 2800000, guid: 90e19cd9ba84c2b4186699245c95808e, type: 3}
-    - {fileID: 2800000, guid: df67172fde5e0a545ae691bc76402d62, type: 3}
-  - inicio: 14
-    fim: 34
-    setor: OFICINA
-    titulo: "D\xE1 pra passar por cima"
-    dica: "Aperte <b>Espa\xE7o</b> para pular. Segure um pouco mais para subir, ou ande contra uma caixa para empurr\xE1-la."
-    assunto: 0
-    quadros:
-    - {fileID: 2800000, guid: 6f011f89f913fe443b1a0d647f2ec40b, type: 3}
-    - {fileID: 2800000, guid: c7f068c3bf64a3a4b9850d00fd71ea99, type: 3}
-    - {fileID: 2800000, guid: f268f362b2958c7408a9e6c2cd08f2c0, type: 3}
-    - {fileID: 2800000, guid: 81c1cfed15d88e145acd3c5a094fc9e2, type: 3}
-    - {fileID: 2800000, guid: fc523d3ce5ffc2f42adae5fdf5858939, type: 3}
-    - {fileID: 2800000, guid: 7d255e66b65a4384cafa8d707300b580, type: 3}
-    - {fileID: 2800000, guid: 96eb0cfa8616a1146b8c42f93a69f649, type: 3}
-    - {fileID: 2800000, guid: 899a308e48d61bb4cbae719d8caf7159, type: 3}
-    - {fileID: 2800000, guid: eb8dae4ff9ca4e6428ac41607bb43bae, type: 3}
-    - {fileID: 2800000, guid: a8d763a613ac2064e8b30a5d580b52cb, type: 3}
-  - inicio: 34
-    fim: 57.5
-    setor: "PASSAGEM DE SERVI\xC7O"
-    titulo: O corredor pegou fogo
-    dica: 
-    assunto: 1
-    quadros: []
-  - inicio: 57.5
-    fim: 70
-    setor: ENERGIA AUXILIAR
-    titulo: "Uma c\xE9lula de reserva"
-    dica: "Aproxime-se da c\xE9lula roxa e use <b>E</b> para peg\xE1-la."
-    assunto: 2
-    quadros: []
-  - inicio: 70
-    fim: 78
-    setor: ENERGIA AUXILIAR
-    titulo: "O terminal est\xE1 ali"
-    dica: "Leve a c\xE9lula at\xE9 o terminal e pressione <b>E</b> para ligar a energia."
-    assunto: 3
-    quadros: []
-  - inicio: 78
-    fim: 87
-    setor: "SA\xCDDA DA MANUTEN\xC7\xC3O"
-    titulo: A trava cedeu
-    dica: Aproxime-se da porta e pressione <b>E</b> para seguir.
-    assunto: 4
-    quadros: []
-  teclaE: {fileID: 2800000, guid: 99a11baea9679ab42b4f17f927110e48, type: 3}
-  mouseEsquerdo: {fileID: 2800000, guid: b0a869a16b0f23648a052b0d1c6f98cb, type: 3}
-  mouseDireito: {fileID: 2800000, guid: 8f24c8cf52729bd4292d49cfd369b923, type: 3}
-  trocarArma:
-  - {fileID: 2800000, guid: 02e589f2626d53c4dac64c47e7813c81, type: 3}
-  - {fileID: 2800000, guid: 80f7c54d915c91c41979389c66cd956c, type: 3}
-  - {fileID: 2800000, guid: 5b520059a39d87d43a8756a0e7d1caed, type: 3}
-  - {fileID: 2800000, guid: 9893776137c24c14aaa48f439aa920a0, type: 3}
-  - {fileID: 2800000, guid: f7f6bb15b838cff4684274a9bc8c9c95, type: 3}
-  - {fileID: 2800000, guid: 1ff60ed622a8e244fa3215ca8d816e6b, type: 3}
-  - {fileID: 2800000, guid: 97a0ceae695f80d4eb3d5beb24dee43d, type: 3}
-  - {fileID: 2800000, guid: af860c7c615601b468b6b481f8953579, type: 3}
-  - {fileID: 2800000, guid: 544fd742ba698f046a16edaba726251a, type: 3}
-  - {fileID: 2800000, guid: e6f855c279180de42867216d7fb8cdbc, type: 3}
-  teclaR: {fileID: 0}
-  caixaMunicao: {fileID: 0}
---- !u!114 &640858554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640858550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 572e5f2fb3c54177896f56bd994987ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.InventarioJogador
-  fase: {fileID: 640858551}
-  capacidadeCarregador: 12
-  reservaInicial: 36
-  limiteReserva: 120
-  tempoRecarga: 1.1
-  intervaloTiro: 0.4
-  somentePortal: {fileID: 2800000, guid: d65e9488dcecfe242aa52e8c06a47d9f, type: 3}
-  selecionadoPortal: {fileID: 2800000, guid: 127b49b0b45ae0e4eb236d36d3c2ff14, type: 3}
-  selecionadoPistola: {fileID: 2800000, guid: 62e7afb36f441eb48be19b7eb1d0ed5b, type: 3}
-  hudCheio: {fileID: 2800000, guid: 031c61cc703022f4b8fc94b66b513bc5, type: 3}
-  hudParcial: {fileID: 2800000, guid: cbf11dff078bb7c4da5476865d62e5f6, type: 3}
-  animacaoTroca:
-  - {fileID: 2800000, guid: 1e11082a1a001014ca5b8305a07b277b, type: 3}
-  - {fileID: 2800000, guid: 0d33ee17c19eef54481290360ff8ba8c, type: 3}
-  - {fileID: 2800000, guid: 587527aa066ecc64ba999063ea718fb7, type: 3}
-  - {fileID: 2800000, guid: 8cd0b49760e6fc24c8a78036146849a8, type: 3}
-  - {fileID: 2800000, guid: 018bc0f57a668c64792df12677fd0358, type: 3}
-  - {fileID: 2800000, guid: b9073441890015743b00cfacb6490797, type: 3}
-  - {fileID: 2800000, guid: cc5b32f93d9ec484fa62b070b1a7be24, type: 3}
-  - {fileID: 2800000, guid: 93b2ad51657b45a42848a0a02cfd2741, type: 3}
-  - {fileID: 2800000, guid: 4800ed67fd265d046810b6d091245a88, type: 3}
-  - {fileID: 2800000, guid: ffdf607e85e390b40b874d8432ea5872, type: 3}
-  - {fileID: 2800000, guid: 677d3412561bb1f45bc7bfc428e79a77, type: 3}
-  - {fileID: 2800000, guid: 0f5b4e6c17808ad4dbc83c59b14f87a1, type: 3}
-  hudBaixo:
-  - {fileID: 2800000, guid: 3c7f4226d968476459c89e3d5765d580, type: 3}
-  - {fileID: 2800000, guid: a1ed9278237b2b3418ccc38809204866, type: 3}
-  hudVazio:
-  - {fileID: 2800000, guid: 6f2c3254c3656194da0b11bf2ffe19f8, type: 3}
-  - {fileID: 2800000, guid: ce290dc7d2158724b8ca75422cc02622, type: 3}
-  hudSemMunicao:
-  - {fileID: 2800000, guid: 0a82ba6f409137e48bcf85dbe73a1e21, type: 3}
-  - {fileID: 2800000, guid: 2d9b710d504e14843820ea63554f5534, type: 3}
-  hudRecarregando:
-  - {fileID: 2800000, guid: 1faae9f630ca36e4d96d0bd55034c31f, type: 3}
-  - {fileID: 2800000, guid: edee827ab9c0a78439427b221232378c, type: 3}
-  - {fileID: 2800000, guid: 0a68e88119d90ea4dacb301457e40abf, type: 3}
-  - {fileID: 2800000, guid: 268f37a8f8d208d4f9db601624872fd7, type: 3}
-  - {fileID: 2800000, guid: 5de281527d81514468da989a958293b2, type: 3}
-  - {fileID: 2800000, guid: bab53ac9a20a08444aa3c03ead6b962c, type: 3}
-  - {fileID: 2800000, guid: 5054dff57601ab34088729e97e283ae6, type: 3}
-  - {fileID: 2800000, guid: 23aa9f668d9682d4ba81c6d208a73f4d, type: 3}
-  - {fileID: 2800000, guid: 60311ac575c386e449e36b3dde27ec2b, type: 3}
-  - {fileID: 2800000, guid: 8da198e866c7d62428c4cfdc6f0f97da, type: 3}
-  teclaR: {fileID: 2800000, guid: 2c27e8f70c932cc4194ca36658ddd3ef, type: 3}
 --- !u!1 &641941847
 GameObject:
   m_ObjectHideFlags: 0
@@ -41012,7 +40584,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &694480477
 Transform:
   m_ObjectHideFlags: 0
@@ -41356,7 +40928,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.5, y: 0.5}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -41413,7 +40985,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 81a050b920cfaf649abb64caa71750f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6f1e9968b0b792a4397ce5d8d16ef02f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -41434,7 +41006,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 63.5, y: 0.5, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.7, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -50279,7 +49851,7 @@ PhysicsMaterial2D:
   m_PrefabAsset: {fileID: 0}
   m_Name: Player traction
   serializedVersion: 2
-  friction: 0.32
+  friction: 0
   bounciness: 0
   m_FrictionCombine: 1
   m_BounceCombine: 4
@@ -53329,7 +52901,6 @@ GameObject:
   m_Component:
   - component: {fileID: 915184320}
   - component: {fileID: 915184322}
-  - component: {fileID: 915184321}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -53352,27 +52923,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &915184321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915184319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 915184322}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &915184322
 SpriteRenderer:
   serializedVersion: 3
@@ -57767,7 +57317,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1008786339}
   - component: {fileID: 1008786341}
-  - component: {fileID: 1008786340}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -57790,27 +57339,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1008786340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1008786338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1008786341}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1008786341
 SpriteRenderer:
   serializedVersion: 3
@@ -58526,7 +58054,6 @@ GameObject:
   - component: {fileID: 1021772919}
   - component: {fileID: 1021772922}
   - component: {fileID: 1021772921}
-  - component: {fileID: 1021772920}
   m_Layer: 8
   m_Name: caixa_grande
   m_TagString: Untagged
@@ -58549,18 +58076,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1021772920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1021772918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc317e9ae942894193b789ac8668451, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxCrate
 --- !u!61 &1021772921
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -63492,7 +63007,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1092480783}
   - component: {fileID: 1092480785}
-  - component: {fileID: 1092480784}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -63515,27 +63029,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1092480784
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1092480782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1092480785}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1092480785
 SpriteRenderer:
   serializedVersion: 3
@@ -63882,7 +63375,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1096938077}
   - component: {fileID: 1096938079}
-  - component: {fileID: 1096938078}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -63905,27 +63397,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1096938078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1096938076}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1096938079}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1096938079
 SpriteRenderer:
   serializedVersion: 3
@@ -66343,7 +65814,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1144166888}
   - component: {fileID: 1144166890}
-  - component: {fileID: 1144166889}
   m_Layer: 0
   m_Name: "T\xE9cnico da manuten\xE7\xE3o"
   m_TagString: Untagged
@@ -66366,23 +65836,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1144166889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1144166887}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 1144166890}
-  frames:
-  - {fileID: 21300000, guid: a7b41b2b34bebde4e8bb50d3fe5a58c9, type: 3}
-  - {fileID: 21300000, guid: 82314a72b7edb4a4abada6aa8b2fbd37, type: 3}
-  fps: 1.7
 --- !u!212 &1144166890
 SpriteRenderer:
   serializedVersion: 3
@@ -67189,7 +66642,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1158202784}
   - component: {fileID: 1158202786}
-  - component: {fileID: 1158202785}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -67212,27 +66664,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1158202785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158202783}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1158202786}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1158202786
 SpriteRenderer:
   serializedVersion: 3
@@ -68683,7 +68114,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1178167739}
   - component: {fileID: 1178167741}
-  - component: {fileID: 1178167740}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -68706,27 +68136,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1178167740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1178167738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1178167741}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1178167741
 SpriteRenderer:
   serializedVersion: 3
@@ -69257,7 +68666,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1182290609}
   - component: {fileID: 1182290611}
-  - component: {fileID: 1182290610}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -69280,27 +68688,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1182290610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182290608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1182290611}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1182290611
 SpriteRenderer:
   serializedVersion: 3
@@ -72770,7 +72157,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1235792112}
   - component: {fileID: 1235792114}
-  - component: {fileID: 1235792113}
   m_Layer: 0
   m_Name: alarme_on
   m_TagString: Untagged
@@ -72793,23 +72179,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1235792113
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235792111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 1235792114}
-  frames:
-  - {fileID: 21300000, guid: d54c0b6778a6cc14ca3e086f70914c5c, type: 3}
-  - {fileID: 21300000, guid: 99df99c6ceca0df40995251c3f0618a7, type: 3}
-  fps: 2
 --- !u!212 &1235792114
 SpriteRenderer:
   serializedVersion: 3
@@ -76895,7 +76264,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1281633154}
   - component: {fileID: 1281633156}
-  - component: {fileID: 1281633155}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -76918,27 +76286,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1281633155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1281633153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 1281633156}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &1281633156
 SpriteRenderer:
   serializedVersion: 3
@@ -79955,10 +79302,9 @@ GameObject:
   - component: {fileID: 1331098969}
   - component: {fileID: 1331098968}
   - component: {fileID: 1331098967}
-  - component: {fileID: 1331098971}
   m_Layer: 0
   m_Name: Prisioneiro
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -80024,7 +79370,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 2.4
+  m_GravityScale: 3
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -80045,25 +79391,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 1331098966}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2966cf71e879a4842907f64ab456a94a, type: 3}
+  m_Script: {fileID: 11500000, guid: 11110000111100001111000011110002, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.Prisoner
-  level: {fileID: 640858551}
-  visual: {fileID: 612860387}
-  weapon: {fileID: 1807147229}
-  arm: {fileID: 694480477}
-  portalWeapon: {fileID: 1807147229}
-  firearm: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::Jogador
+  velocidade: 6
+  forcaPulo: 10
+  rig: {fileID: 1331098968}
   sprite: {fileID: 612860386}
-  body: {fileID: 1331098968}
-  bodyCollider: {fileID: 1331098967}
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 257
-  moveSpeed: 5.5
-  jumpSpeed: 8.6
-  jumpBufferDuration: 0.16
-  coyoteDuration: 0.14
+  animador: {fileID: 0}
+  armaPortal: {fileID: 1807147228}
+  pistola: {fileID: 0}
+  spriteParado: {fileID: 21300000, guid: 45507f4c7dd0c04489fa225086d7c50d, type: 3}
+  spritePulando: {fileID: 21300000, guid: 0568f99771b044e4fbd190d37e271cae, type: 3}
+  spritesAndando:
+  - {fileID: 21300000, guid: 33804cc3e75b2e24898934d8758de714, type: 3}
+  - {fileID: 21300000, guid: 928ede9ec31543644a7697fc95d2bf3b, type: 3}
+  - {fileID: 21300000, guid: 423a0196745a82742b6a0802fef41ee0, type: 3}
 --- !u!4 &1331098970
 Transform:
   m_ObjectHideFlags: 0
@@ -80083,55 +79426,6 @@ Transform:
   - {fileID: 556499622}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1331098971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1331098966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ebcfac102a2a0d439e598c0b2e29df3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.PrisonerSpriteAnimator
-  player: {fileID: 1331098969}
-  idle:
-  - {fileID: 21300000, guid: 45507f4c7dd0c04489fa225086d7c50d, type: 3}
-  - {fileID: 21300000, guid: e8c7755123ba8704698abe75369c988d, type: 3}
-  - {fileID: 21300000, guid: 30556575c51e52b4793c306dc56fdcdc, type: 3}
-  - {fileID: 21300000, guid: 0ced16a267671ea4d8ab62e308c60d56, type: 3}
-  walk:
-  - {fileID: 21300000, guid: 33804cc3e75b2e24898934d8758de714, type: 3}
-  - {fileID: 21300000, guid: 55f4f84dc43c91646ac55e2a33108813, type: 3}
-  - {fileID: 21300000, guid: 928ede9ec31543644a7697fc95d2bf3b, type: 3}
-  - {fileID: 21300000, guid: 05d19dc9dcd76d24a92f0a169bd6a789, type: 3}
-  - {fileID: 21300000, guid: 423a0196745a82742b6a0802fef41ee0, type: 3}
-  - {fileID: 21300000, guid: d0d1b947515112a4a91a568670c5b829, type: 3}
-  walkBack:
-  - {fileID: 21300000, guid: d0d1b947515112a4a91a568670c5b829, type: 3}
-  - {fileID: 21300000, guid: 423a0196745a82742b6a0802fef41ee0, type: 3}
-  - {fileID: 21300000, guid: 05d19dc9dcd76d24a92f0a169bd6a789, type: 3}
-  - {fileID: 21300000, guid: 928ede9ec31543644a7697fc95d2bf3b, type: 3}
-  - {fileID: 21300000, guid: 55f4f84dc43c91646ac55e2a33108813, type: 3}
-  - {fileID: 21300000, guid: 33804cc3e75b2e24898934d8758de714, type: 3}
-  idleGun:
-  - {fileID: 21300000, guid: a265b576e2ed3574a9d156d8646ffb1f, type: 3}
-  - {fileID: 21300000, guid: b6cb74c5db08660469931fac357cf74c, type: 3}
-  walkGun:
-  - {fileID: 21300000, guid: 9bce02284b4b81b44a56f85604c642b3, type: 3}
-  - {fileID: 21300000, guid: 0aff79de037774b458eb4dcfd1577316, type: 3}
-  - {fileID: 21300000, guid: 24521948eb0efa343bfa605f0ec18c02, type: 3}
-  - {fileID: 21300000, guid: 52c3b343f4360264ebe93ebb5cfc0112, type: 3}
-  - {fileID: 21300000, guid: 2f428faccda75ed468a148877b5d6857, type: 3}
-  - {fileID: 21300000, guid: e8428878c9f2c4446ad12cc8fcfe0ee0, type: 3}
-  shoot:
-  - {fileID: 21300000, guid: 6a94efa9a61ad39488bdc56eed602393, type: 3}
-  - {fileID: 21300000, guid: 2a9c21ad169cdce42bb3422c1ce1db3d, type: 3}
-  - {fileID: 21300000, guid: c3c7c6d092228ef4fbcfce5b3cf73d26, type: 3}
-  jump: {fileID: 21300000, guid: 0568f99771b044e4fbd190d37e271cae, type: 3}
-  fall: {fileID: 21300000, guid: bc6ab51e062efe24dbfeb9ddf2f5622a, type: 3}
-  neckPixel: {fileID: 21300000, guid: 2e6fb94a105faa0488359f0d96a1e5d3, type: 3}
 --- !u!1 &1333141394
 GameObject:
   m_ObjectHideFlags: 0
@@ -87917,7 +87211,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1470175563}
   - component: {fileID: 1470175565}
-  - component: {fileID: 1470175564}
   m_Layer: 0
   m_Name: cientista_velho_sentado_0
   m_TagString: Untagged
@@ -87940,24 +87233,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1470175564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1470175562}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 1470175565}
-  frames:
-  - {fileID: 21300000, guid: dc0198ef8b18ae746bb32227b130413e, type: 3}
-  - {fileID: 21300000, guid: 768dc1b52538f5e4bbbc88ef86f55ef6, type: 3}
-  - {fileID: 21300000, guid: 430dbf6b90798914396c72a3a0b58f6d, type: 3}
-  fps: 2.2
 --- !u!212 &1470175565
 SpriteRenderer:
   serializedVersion: 3
@@ -92537,7 +91812,6 @@ GameObject:
   - component: {fileID: 1549453055}
   - component: {fileID: 1549453054}
   - component: {fileID: 1549453053}
-  - component: {fileID: 1549453056}
   m_Layer: 8
   m_Name: Caixa baixa
   m_TagString: Untagged
@@ -92666,18 +91940,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1549453056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1549453052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc317e9ae942894193b789ac8668451, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxCrate
 --- !u!1 &1549782466
 GameObject:
   m_ObjectHideFlags: 0
@@ -98864,7 +98126,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1670670676}
   - component: {fileID: 1670670678}
-  - component: {fileID: 1670670677}
   m_Layer: 0
   m_Name: "Ana na manuten\xE7\xE3o"
   m_TagString: Untagged
@@ -98887,34 +98148,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1670670677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1670670675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a091f6eaa634bf98542d407f0bb1cf8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.CientistaLaboratorio
-  level: {fileID: 640858551}
-  spriteRenderer: {fileID: 1670670678}
-  idleFrames:
-  - {fileID: 21300000, guid: f151eba0efb3e5e4ea3790933a9505e4, type: 3}
-  - {fileID: 21300000, guid: ef387b22b013b994c9faa4a1dff02c61, type: 3}
-  startledFrames:
-  - {fileID: 21300000, guid: f789a386447977f4684a5f5fbde4fd5a, type: 3}
-  - {fileID: 21300000, guid: 4dc27222ed8348f4b8d9f5245c83b617, type: 3}
-  walkFrames:
-  - {fileID: 21300000, guid: b3fe42f1e05fc0644b86e6f2f3d19718, type: 3}
-  - {fileID: 21300000, guid: af05df0b91d9d0e42ba40cd28dcf30ba, type: 3}
-  - {fileID: 21300000, guid: 0a607d6a99683094792454a96d244539, type: 3}
-  - {fileID: 21300000, guid: 72562cadb8a352c47bd18e5e3b9c01ea, type: 3}
-  followPlayer: 1
-  moveRange: 1.3
-  reactionRange: 3.7
 --- !u!212 &1670670678
 SpriteRenderer:
   serializedVersion: 3
@@ -98986,10 +98219,9 @@ GameObject:
   - component: {fileID: 1670706644}
   - component: {fileID: 1670706647}
   - component: {fileID: 1670706646}
-  - component: {fileID: 1670706645}
   m_Layer: 0
   m_Name: checkpoint_off
-  m_TagString: Untagged
+  m_TagString: Checkpoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99009,22 +98241,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1670706645
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1670706643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2abe4cbe4aa47b4901265d6589363e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxCheckpoint
-  level: {fileID: 640858551}
-  markerVisual: {fileID: 1670706647}
-  activeSprite: {fileID: 21300000, guid: 89f5d63cb1380074395272eea076266d, type: 3}
-  spawnOffset: {x: 0, y: -0.57}
 --- !u!61 &1670706646
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -115083,7 +114299,6 @@ GameObject:
   - component: {fileID: 1935372215}
   - component: {fileID: 1935372214}
   - component: {fileID: 1935372213}
-  - component: {fileID: 1935372216}
   m_Layer: 8
   m_Name: Caixa alta
   m_TagString: Untagged
@@ -115212,18 +114427,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1935372216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1935372212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc317e9ae942894193b789ac8668451, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxCrate
 --- !u!1 &1936935918
 GameObject:
   m_ObjectHideFlags: 0
@@ -119202,7 +118405,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2006323927}
   - component: {fileID: 2006323929}
-  - component: {fileID: 2006323928}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -119225,27 +118427,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2006323928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2006323926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 2006323929}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &2006323929
 SpriteRenderer:
   serializedVersion: 3
@@ -121708,7 +120889,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2051926801}
   - component: {fileID: 2051926803}
-  - component: {fileID: 2051926802}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -121731,27 +120911,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2051926802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2051926800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 2051926803}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &2051926803
 SpriteRenderer:
   serializedVersion: 3
@@ -124030,7 +123189,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2084531223}
   - component: {fileID: 2084531225}
-  - component: {fileID: 2084531224}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -124053,27 +123211,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2084531224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084531222}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 2084531225}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &2084531225
 SpriteRenderer:
   serializedVersion: 3
@@ -124144,7 +123281,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2085440991}
   - component: {fileID: 2085440993}
-  - component: {fileID: 2085440992}
   m_Layer: 0
   m_Name: ventilador_0
   m_TagString: Untagged
@@ -124167,24 +123303,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1186395197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2085440992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2085440990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00fd6c6faed93fd4a823e6232168441d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.SpriteLoop
-  target: {fileID: 2085440993}
-  frames:
-  - {fileID: 21300000, guid: a725500a92fcbac49be0e7b8ce1c3466, type: 3}
-  - {fileID: 21300000, guid: d6a37925fb4e5d84a8b78851a37ed8e5, type: 3}
-  - {fileID: 21300000, guid: 8103f7327d2503949b876f046de62432, type: 3}
-  fps: 6
 --- !u!212 &2085440993
 SpriteRenderer:
   serializedVersion: 3
@@ -124991,7 +124109,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2092884869}
   - component: {fileID: 2092884871}
-  - component: {fileID: 2092884870}
   m_Layer: 0
   m_Name: Fire hazard
   m_TagString: Untagged
@@ -125014,27 +124131,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 248898466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2092884870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092884868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5b7ea4610d4470c98a07310019b7203, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nyx.NyxFireHazard
-  fireRenderer: {fileID: 2092884871}
-  level: {fileID: 0}
-  frames:
-  - {fileID: 21300000, guid: 871e2eb40ddcb7246ba5404705da0c70, type: 3}
-  - {fileID: 21300000, guid: 2ae601508f8bc2a43a5b6c9cc990fa71, type: 3}
-  - {fileID: 21300000, guid: 51bc32f6fdb6c3a47a32a73c68f18046, type: 3}
-  - {fileID: 21300000, guid: 5c2fb98012e5c6c42b5bfb5362e6c8d0, type: 3}
-  - {fileID: 21300000, guid: 2e3e5599c3451074889a1a281ba85a0b, type: 3}
-  - {fileID: 21300000, guid: 4a0d03368fb64af48bf542488d5acbb3, type: 3}
 --- !u!212 &2092884871
 SpriteRenderer:
   serializedVersion: 3

@@ -3,7 +3,11 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - PlacaPortal
+  - Checkpoint
+  - Perigo
+  - Inimigo
   layers:
   - Default
   - TransparentFX
