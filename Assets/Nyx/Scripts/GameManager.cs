@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instancia { get; private set; }
+    public static GameManager instancia { private set; get; }
 
     [Header("Referências da Fase")]
     public Jogador jogador;
@@ -19,16 +20,19 @@ public class GameManager : MonoBehaviour
     public Sprite spritePortaAberta;
     public GameObject pistolaItem;
 
-    [Header("Sprites / Prefabs (opcional)")]
+    [Header("Prefabs")]
     public Sprite spritePortalRoxo;
     public Sprite spritePortalVerde;
     public Sprite spriteTiro;
-    public Portal portalRoxoPrefab;
-    public Portal portalVerdePrefab;
-    public Tiro tiroPrefab;
+    public GameObject portalRoxoPrefab;
+    public GameObject portalVerdePrefab;
+    public GameObject tiroPrefab;
 
-    [Header("UI da Unity (opcional)")]
+    [Header("UI e Menus (opcional)")]
     public Text textoStatus;
+    public GameObject menu;
+    public GameObject menuOpcoes;
+    public GameObject painelVitoria;
 
     [Header("Configuração")]
     public bool energiaLigada;
@@ -37,11 +41,11 @@ public class GameManager : MonoBehaviour
     public bool seguirVertical;
     public float limiteQueda = -5f;
 
-    Portal portalRoxo;
-    Portal portalVerde;
-    Vector2 checkpoint;
-    Vector2 posicaoInicialCelula;
-    public bool jogoFinalizado { get; private set; }
+    private Portal portalRoxo;
+    private Portal portalVerde;
+    private Vector2 checkpoint;
+    private Vector2 posicaoInicialCelula;
+    public bool jogoFinalizado { private set; get; }
 
     void Awake()
     {
@@ -51,85 +55,134 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         if (jogador != null)
+        {
             checkpoint = jogador.transform.position;
+        }
 
         if (celulaEnergia != null)
+        {
             posicaoInicialCelula = celulaEnergia.transform.position;
+        }
 
         if (cameraJogo == null)
+        {
             cameraJogo = Camera.main;
+        }
+
+        if (menuOpcoes != null)
+        {
+            menuOpcoes.SetActive(false);
+        }
+
+        if (painelVitoria != null)
+        {
+            painelVitoria.SetActive(false);
+        }
 
         AtualizarTexto("Use A/D para andar, Espaço para pular e Mouse para portais.");
     }
 
-    void LateUpdate()
+    void Update()
     {
         if (jogoFinalizado)
         {
-            if (UnityEngine.InputSystem.Keyboard.current != null &&
-                (UnityEngine.InputSystem.Keyboard.current.rKey.wasPressedThisFrame ||
-                 UnityEngine.InputSystem.Keyboard.current.enterKey.wasPressedThisFrame))
+            Keyboard teclado = Keyboard.current;
+            if (teclado != null && (teclado.rKey.wasPressedThisFrame || teclado.enterKey.wasPressedThisFrame))
             {
                 SceneManager.LoadScene("Manutencao_Interativa");
             }
             return;
         }
 
-        if (jogador == null) return;
+        if (jogador == null)
+        {
+            return;
+        }
 
-        // Coleta a esfera de energia ou liga o terminal automaticamente ao encostar
         Vector2 pos = jogador.transform.position;
+
         if (celulaEnergia != null && !temCelula && !energiaLigada && Vector2.Distance(pos, celulaEnergia.transform.position) < 1.4f)
+        {
             Interagir();
+        }
         else if (terminal != null && temCelula && !energiaLigada && Vector2.Distance(pos, terminal.position) < 1.8f)
+        {
             Interagir();
+        }
 
-        if (cameraJogo == null) return;
+        AtualizarCamera();
+    }
 
-        Vector3 destino = new Vector3(
-            jogador.transform.position.x + 2f,
-            seguirVertical ? jogador.transform.position.y + 2f : 4f,
-            -10f
-        );
-        cameraJogo.transform.position = Vector3.Lerp(cameraJogo.transform.position, destino, 6f * Time.deltaTime);
+    void AtualizarCamera()
+    {
+        if (cameraJogo == null || jogador == null)
+        {
+            return;
+        }
+
+        float destinoY = 4f;
+        if (seguirVertical)
+        {
+            destinoY = jogador.transform.position.y + 2f;
+        }
+
+        Vector3 destino = new Vector3(jogador.transform.position.x + 2f, destinoY, -10f);
+        cameraJogo.transform.position = Vector3.MoveTowards(cameraJogo.transform.position, destino, 18f * Time.deltaTime);
     }
 
     public void AbrirPortal(bool ehRoxo, Vector2 ponto, Vector2 normal)
     {
-        Portal portal = ehRoxo ? portalRoxo : portalVerde;
+        Portal portal = portalVerde;
+        if (ehRoxo)
+        {
+            portal = portalRoxo;
+        }
 
         if (portal == null)
         {
-            Portal prefab = ehRoxo ? portalRoxoPrefab : portalVerdePrefab;
-            if (prefab != null)
+            GameObject prefab = portalVerdePrefab;
+            if (ehRoxo)
             {
-                portal = Instantiate(prefab);
+                prefab = portalRoxoPrefab;
+            }
+
+            if (prefab == null)
+            {
+                Debug.Log("Arraste os prefabs de portal no GameManager!");
+                return;
+            }
+
+            GameObject obj = Instantiate(prefab, ponto, Quaternion.identity);
+            portal = obj.GetComponent<Portal>();
+
+            if (ehRoxo)
+            {
+                portalRoxo = portal;
             }
             else
             {
-                GameObject obj = new GameObject(ehRoxo ? "Portal Roxo" : "Portal Verde");
-                obj.transform.localScale = Vector3.one * 1.6f;
-                SpriteRenderer sr = obj.AddComponent<SpriteRenderer>();
-                sr.sprite = ehRoxo ? spritePortalRoxo : spritePortalVerde;
-                sr.color = Color.white;
-                sr.sortingOrder = 20;
-
-                BoxCollider2D col = obj.AddComponent<BoxCollider2D>();
-                col.isTrigger = true;
-                col.size = new Vector2(1f, 1.8f);
-
-                portal = obj.AddComponent<Portal>();
+                portalVerde = portal;
             }
-
-            if (ehRoxo) portalRoxo = portal;
-            else portalVerde = portal;
         }
 
         portal.gameObject.SetActive(true);
         portal.transform.position = ponto + normal * 0.4f;
-        float angulo = Mathf.Atan2(normal.y, normal.x) * Mathf.Rad2Deg;
-        portal.transform.rotation = Quaternion.Euler(0f, 0f, angulo);
         portal.direcaoSaida = normal;
+
+        float anguloZ = 0f;
+        if (normal.y > 0.5f)
+        {
+            anguloZ = 90f;
+        }
+        else if (normal.y < -0.5f)
+        {
+            anguloZ = -90f;
+        }
+        else if (normal.x < -0.5f)
+        {
+            anguloZ = 180f;
+        }
+        portal.transform.rotation = Quaternion.Euler(0f, 0f, anguloZ);
 
         if (portalRoxo != null && portalVerde != null)
         {
@@ -140,7 +193,11 @@ public class GameManager : MonoBehaviour
 
     public void Interagir()
     {
-        if (jogador == null) return;
+        if (jogador == null)
+        {
+            return;
+        }
+
         Vector2 pos = jogador.transform.position;
 
         if (pistolaItem != null && !temPistola && Vector2.Distance(pos, pistolaItem.transform.position) < 2.5f)
@@ -165,7 +222,9 @@ public class GameManager : MonoBehaviour
             temCelula = false;
             energiaLigada = true;
             if (portaRenderer != null && spritePortaAberta != null)
+            {
                 portaRenderer.sprite = spritePortaAberta;
+            }
             AtualizarTexto("Energia ligada! Siga para a porta e aperte E.");
             return;
         }
@@ -189,11 +248,16 @@ public class GameManager : MonoBehaviour
 
     public void Morrer()
     {
-        if (jogador == null) return;
+        if (jogador == null)
+        {
+            return;
+        }
 
         jogador.transform.position = checkpoint;
         if (jogador.rig != null)
+        {
             jogador.rig.linearVelocity = Vector2.zero;
+        }
 
         if (celulaEnergia != null && !energiaLigada)
         {
@@ -215,25 +279,67 @@ public class GameManager : MonoBehaviour
 
         jogoFinalizado = true;
         if (portaRenderer != null && spritePortaAberta != null)
+        {
             portaRenderer.sprite = spritePortaAberta;
+        }
         if (jogador != null && jogador.rig != null)
+        {
             jogador.rig.linearVelocity = Vector2.zero;
+        }
+        if (painelVitoria != null)
+        {
+            painelVitoria.SetActive(true);
+        }
 
         AtualizarTexto("PARABÉNS! Você escapou de Nýx! Aperte R para jogar novamente.");
     }
 
-    void OnGUI()
+    public void ReiniciarFase()
     {
-        if (!jogoFinalizado) return;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
-        Rect caixa = new Rect(Screen.width * 0.5f - 210f, Screen.height * 0.5f - 45f, 420f, 90f);
-        GUI.Box(caixa, "\nPARABÉNS! VOCÊ ESCAPOU DE NÝX!\n\nAperte R ou Enter para jogar novamente");
+    public void IniciarJogo()
+    {
+        if (menu != null)
+        {
+            menu.SetActive(false);
+        }
+        if (menuOpcoes != null)
+        {
+            menuOpcoes.SetActive(false);
+        }
+    }
+
+    public void MenuOpcoes()
+    {
+        if (menuOpcoes == null)
+        {
+            return;
+        }
+
+        if (menuOpcoes.activeSelf)
+        {
+            menuOpcoes.SetActive(false);
+        }
+        else
+        {
+            menuOpcoes.SetActive(true);
+        }
+    }
+
+    public void SairDoJogo()
+    {
+        Debug.Log("O jogo está sendo encerrado!");
+        Application.Quit();
     }
 
     void AtualizarTexto(string mensagem)
     {
         if (textoStatus != null)
+        {
             textoStatus.text = mensagem;
+        }
         Debug.Log(mensagem);
     }
 }

@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!29 &1
 OcclusionCullingSettings:
@@ -37048,9 +37048,9 @@ MonoBehaviour:
   spritePortalRoxo: {fileID: 21300000, guid: d773f2815507fa240a7850309558a1d7, type: 3}
   spritePortalVerde: {fileID: 21300000, guid: dc27ee1061f4d2b44aaaf07adeded06e, type: 3}
   spriteTiro: {fileID: 21300000, guid: b5da4abc0633c74449279a090a13c3e9, type: 3}
-  portalRoxoPrefab: {fileID: 0}
-  portalVerdePrefab: {fileID: 0}
-  tiroPrefab: {fileID: 0}
+  portalRoxoPrefab: {fileID: 100000000000000001, guid: 22220000222200002222000022220001, type: 3}
+  portalVerdePrefab: {fileID: 100000000000000002, guid: 22220000222200002222000022220002, type: 3}
+  tiroPrefab: {fileID: 100000000000000003, guid: 22220000222200002222000022220003, type: 3}
   textoStatus: {fileID: 0}
   energiaLigada: 0
   temCelula: 0

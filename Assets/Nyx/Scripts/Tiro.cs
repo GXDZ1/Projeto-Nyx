@@ -12,23 +12,31 @@ public class Tiro : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(direcao * velocidade * Time.deltaTime, Space.World);
+        Vector3 movimento = new Vector3(direcao.x, direcao.y, 0f) * velocidade * Time.deltaTime;
+        transform.position = transform.position + movimento;
     }
 
     void OnTriggerEnter2D(Collider2D outro)
     {
-        if (outro.GetComponent<Jogador>() != null)
-            return;
-
-        Guarda guarda = outro.GetComponentInParent<Guarda>();
-        if (guarda != null)
+        if (outro.gameObject.tag == "Player")
         {
-            guarda.LevarDano();
+            return;
+        }
+
+        if (outro.gameObject.tag == "Inimigo")
+        {
+            Guarda guarda = outro.GetComponent<Guarda>();
+            if (guarda != null)
+            {
+                guarda.LevarDano();
+            }
             Destroy(gameObject);
             return;
         }
 
         if (!outro.isTrigger)
+        {
             Destroy(gameObject);
+        }
     }
 }

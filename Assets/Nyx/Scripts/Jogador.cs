@@ -17,38 +17,117 @@ public class Jogador : MonoBehaviour
     public Sprite spritePulando;
     public Sprite[] spritesAndando;
 
-    float direcaoX;
-    int lado = 1;
-    bool noChao;
-    bool estaNoChao;
-    bool querPular;
-    bool usandoPistola;
+    private float direcaoX;
+    private int lado = 1;
+    private bool noChao = false;
+    private bool usandoPistola = false;
+    private bool usandoPlayerInput = false;
 
     void Start()
     {
-        if (rig == null) rig = GetComponent<Rigidbody2D>();
-        if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
-        if (animador == null) animador = GetComponent<Animator>();
+        if (rig == null)
+        {
+            rig = GetComponent<Rigidbody2D>();
+        }
+        if (sprite == null)
+        {
+            sprite = GetComponent<SpriteRenderer>();
+        }
+        if (animador == null)
+        {
+            animador = GetComponent<Animator>();
+        }
 
         if (rig != null)
         {
             rig.gravityScale = 2f;
-            rig.freezeRotation = true;
-            rig.sleepMode = RigidbodySleepMode2D.NeverSleep;
+        }
+
+        if (GetComponent<PlayerInput>() != null)
+        {
+            usandoPlayerInput = true;
         }
 
         EquiparPistola(false);
     }
 
+    // Métodos ligados ao PlayerInput (MapaNyx.inputactions) - mesmo padrão da aula
+    public void OnMove(InputAction.CallbackContext input)
+    {
+        Vector2 direcao = input.ReadValue<Vector2>();
+        direcaoX = direcao.x;
+    }
+
+    public void OnPular(InputAction.CallbackContext input)
+    {
+        if (input.performed)
+        {
+            Pular();
+        }
+    }
+
+    public void OnInteragir(InputAction.CallbackContext input)
+    {
+        if (input.performed && GameManager.instancia != null)
+        {
+            GameManager.instancia.Interagir();
+        }
+    }
+
+    public void OnTrocarArma(InputAction.CallbackContext input)
+    {
+        if (input.performed && GameManager.instancia != null && GameManager.instancia.temPistola)
+        {
+            EquiparPistola(!usandoPistola);
+        }
+    }
+
     void Update()
     {
-        Keyboard teclado = Keyboard.current;
-        Mouse mouse = Mouse.current;
-        if (teclado == null) return;
-
         if (GameManager.instancia != null && GameManager.instancia.jogoFinalizado)
         {
             direcaoX = 0f;
+            if (rig != null)
+            {
+                rig.linearVelocity = Vector2.zero;
+            }
+            return;
+        }
+
+        if (!usandoPlayerInput)
+        {
+            LerTeclado();
+        }
+
+        LerMouse();
+
+        if (direcaoX > 0f)
+        {
+            lado = 1;
+        }
+        else if (direcaoX < 0f)
+        {
+            lado = -1;
+        }
+
+        if (rig != null)
+        {
+            rig.linearVelocity = new Vector2(direcaoX * velocidade, rig.linearVelocity.y);
+        }
+
+        AtualizarVisual();
+
+        if (GameManager.instancia != null && transform.position.y < GameManager.instancia.limiteQueda)
+        {
+            GameManager.instancia.Morrer();
+        }
+    }
+
+    void LerTeclado()
+    {
+        Keyboard teclado = Keyboard.current;
+        if (teclado == null)
+        {
             return;
         }
 
@@ -58,54 +137,65 @@ public class Jogador : MonoBehaviour
             return;
         }
 
-        // Movimento esquerda / direita
         direcaoX = 0f;
-        if (teclado.dKey.isPressed || teclado.rightArrowKey.isPressed) direcaoX = 1f;
-        if (teclado.aKey.isPressed || teclado.leftArrowKey.isPressed) direcaoX = -1f;
-
-        if (direcaoX != 0f)
-            lado = direcaoX > 0f ? 1 : -1;
-
-        AtualizarVisual();
+        if (teclado.dKey.isPressed || teclado.rightArrowKey.isPressed)
+        {
+            direcaoX = 1f;
+        }
+        if (teclado.aKey.isPressed || teclado.leftArrowKey.isPressed)
+        {
+            direcaoX = -1f;
+        }
 
         if (teclado.spaceKey.wasPressedThisFrame)
-            querPular = true;
+        {
+            Pular();
+        }
 
         if (teclado.eKey.wasPressedThisFrame && GameManager.instancia != null)
+        {
             GameManager.instancia.Interagir();
+        }
 
         if (teclado.qKey.wasPressedThisFrame && GameManager.instancia != null && GameManager.instancia.temPistola)
-            EquiparPistola(!usandoPistola);
-
-        if (mouse != null)
         {
-            if (mouse.leftButton.wasPressedThisFrame)
+            EquiparPistola(!usandoPistola);
+        }
+    }
+
+    void LerMouse()
+    {
+        Mouse mouse = Mouse.current;
+        if (mouse == null)
+        {
+            return;
+        }
+
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
+            if (usandoPistola)
             {
-                if (usandoPistola) Atirar();
-                else TentarAbrirPortal(true);
+                Atirar();
             }
-            if (mouse.rightButton.wasPressedThisFrame && !usandoPistola)
+            else
             {
-                TentarAbrirPortal(false);
+                TentarAbrirPortal(true);
             }
         }
 
-        if (GameManager.instancia != null && transform.position.y < GameManager.instancia.limiteQueda)
-            GameManager.instancia.Morrer();
+        if (mouse.rightButton.wasPressedThisFrame && !usandoPistola)
+        {
+            TentarAbrirPortal(false);
+        }
     }
 
-    void FixedUpdate()
+    void Pular()
     {
-        if (rig == null) return;
-
-        estaNoChao = noChao;
-        rig.linearVelocity = new Vector2(direcaoX * velocidade, rig.linearVelocity.y);
-
-        if (querPular && noChao)
+        if (noChao && rig != null)
+        {
             rig.linearVelocity = new Vector2(rig.linearVelocity.x, forcaPulo);
-
-        querPular = false;
-        noChao = false;
+            noChao = false;
+        }
     }
 
     void AtualizarVisual()
@@ -116,17 +206,26 @@ public class Jogador : MonoBehaviour
 
             if (animador == null)
             {
-                if (!estaNoChao && spritePulando != null)
+                if (!noChao && spritePulando != null)
+                {
                     sprite.sprite = spritePulando;
+                }
                 else if (direcaoX != 0f && spritesAndando != null && spritesAndando.Length > 0)
-                    sprite.sprite = spritesAndando[(int)(Time.time * 8f) % spritesAndando.Length];
+                {
+                    int indice = (int)(Time.time * 8f) % spritesAndando.Length;
+                    sprite.sprite = spritesAndando[indice];
+                }
                 else if (spriteParado != null)
+                {
                     sprite.sprite = spriteParado;
+                }
             }
         }
 
         if (animador != null)
+        {
             animador.SetBool("andando", direcaoX != 0f);
+        }
 
         PosicionarArma(armaPortal);
         PosicionarArma(pistola);
@@ -134,113 +233,133 @@ public class Jogador : MonoBehaviour
 
     void PosicionarArma(GameObject arma)
     {
-        if (arma == null || !arma.activeSelf) return;
-        Transform t = arma.transform;
-        t.localPosition = new Vector3(lado * 0.42f, 0.72f, 0f);
-        Vector3 esc = t.localScale;
-        t.localScale = new Vector3(Mathf.Abs(esc.x) * lado, Mathf.Abs(esc.y), 1f);
-        t.localRotation = Quaternion.identity;
+        if (arma == null || !arma.activeSelf)
+        {
+            return;
+        }
+
+        arma.transform.localPosition = new Vector3(lado * 0.42f, 0.72f, 0f);
+        Vector3 escala = arma.transform.localScale;
+        arma.transform.localScale = new Vector3(Mathf.Abs(escala.x) * lado, Mathf.Abs(escala.y), 1f);
+        arma.transform.localRotation = Quaternion.identity;
     }
 
     void TentarAbrirPortal(bool ehRoxo)
     {
-        Camera cam = GameManager.instancia != null ? GameManager.instancia.cameraJogo : Camera.main;
-        if (cam == null || GameManager.instancia == null) return;
-
-        Vector2 mouseMundo = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Vector2 origem = (Vector2)transform.position + Vector2.up * 0.9f;
-        Vector2 direcao = (mouseMundo - origem).normalized;
-
-        // 1) Tenta acertar com raio da direção do jogador até o mouse (pega a face exata)
-        float distanciaParede = float.MaxValue;
-        foreach (RaycastHit2D hit in Physics2D.RaycastAll(origem, direcao, 45f))
+        if (GameManager.instancia == null)
         {
-            if (hit.collider == null || hit.collider.transform.IsChildOf(transform))
-                continue;
-            if (hit.distance > distanciaParede + 0.08f)
-                break;
-
-            if (hit.collider.CompareTag("PlacaPortal"))
-            {
-                GameManager.instancia.AbrirPortal(ehRoxo, hit.point, hit.normal);
-                return;
-            }
-
-            if (!hit.collider.isTrigger && hit.distance < distanciaParede)
-                distanciaParede = hit.distance;
+            return;
         }
 
-        // 2) Se clicou direto em cima de uma placa branca, abre bem no centro da face dela
-        foreach (Collider2D col in Physics2D.OverlapPointAll(mouseMundo))
+        Camera cam = GameManager.instancia.cameraJogo;
+        if (cam == null)
         {
-            if (col.CompareTag("PlacaPortal"))
+            cam = Camera.main;
+        }
+        if (cam == null)
+        {
+            return;
+        }
+
+        Vector2 mouseMundo = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
+        // 1) Se clicou direto em uma placa branca (Tag PlacaPortal)
+        Collider2D placa = Physics2D.OverlapPoint(mouseMundo);
+        if (placa != null && placa.gameObject.tag == "PlacaPortal")
+        {
+            Vector2 normal = Vector2.up;
+            if (placa.transform.position.y > transform.position.y + 3f)
             {
-                Vector2 normal = col.transform.position.y > transform.position.y + 3f ? Vector2.down : Vector2.up;
-                Vector2 ponto = new Vector2(col.bounds.center.x, normal.y > 0f ? col.bounds.max.y : col.bounds.min.y);
-                GameManager.instancia.AbrirPortal(ehRoxo, ponto, normal);
-                return;
+                normal = Vector2.down;
             }
+            GameManager.instancia.AbrirPortal(ehRoxo, mouseMundo, normal);
+            return;
+        }
+
+        // 2) Se mirou na direção de uma placa branca
+        Vector2 origem = (Vector2)transform.position + Vector2.up * 0.9f;
+        Vector2 direcao = (mouseMundo - origem).normalized;
+        RaycastHit2D hit = Physics2D.Raycast(origem + direcao * 0.8f, direcao, 45f);
+
+        if (hit.collider != null && hit.collider.gameObject.tag == "PlacaPortal")
+        {
+            GameManager.instancia.AbrirPortal(ehRoxo, hit.point, hit.normal);
         }
     }
 
     void Atirar()
     {
-        Camera cam = GameManager.instancia != null ? GameManager.instancia.cameraJogo : Camera.main;
-        if (cam == null || GameManager.instancia == null) return;
+        if (GameManager.instancia == null || GameManager.instancia.tiroPrefab == null)
+        {
+            return;
+        }
+
+        Camera cam = GameManager.instancia.cameraJogo;
+        if (cam == null)
+        {
+            cam = Camera.main;
+        }
+        if (cam == null)
+        {
+            return;
+        }
 
         Vector2 mouseMundo = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Vector2 origem = (Vector2)transform.position + Vector2.up * 0.9f;
         Vector2 direcao = (mouseMundo - origem).normalized;
 
-        Tiro tiro;
-        if (GameManager.instancia.tiroPrefab != null)
+        GameObject obj = Instantiate(GameManager.instancia.tiroPrefab, origem, Quaternion.identity);
+        Tiro tiro = obj.GetComponent<Tiro>();
+        if (tiro != null)
         {
-            tiro = Instantiate(GameManager.instancia.tiroPrefab, origem, Quaternion.identity);
+            tiro.direcao = direcao;
         }
-        else
-        {
-            GameObject obj = new GameObject("Tiro");
-            obj.transform.position = origem;
-            obj.transform.localScale = Vector3.one * 0.4f;
-
-            SpriteRenderer sr = obj.AddComponent<SpriteRenderer>();
-            sr.sprite = GameManager.instancia.spriteTiro;
-            sr.sortingOrder = 25;
-
-            CircleCollider2D col = obj.AddComponent<CircleCollider2D>();
-            col.isTrigger = true;
-            col.radius = 0.35f;
-
-            tiro = obj.AddComponent<Tiro>();
-        }
-
-        tiro.direcao = direcao;
     }
 
     public void EquiparPistola(bool ativar)
     {
         usandoPistola = ativar;
-        if (armaPortal != null) armaPortal.SetActive(!ativar);
-        if (pistola != null) pistola.SetActive(ativar);
+        if (armaPortal != null)
+        {
+            armaPortal.SetActive(!ativar);
+        }
+        if (pistola != null)
+        {
+            pistola.SetActive(ativar);
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D colisao)
+    {
+        if (rig != null && rig.linearVelocity.y <= 0.1f)
+        {
+            noChao = true;
+        }
     }
 
     void OnCollisionStay2D(Collision2D colisao)
     {
-        foreach (ContactPoint2D contato in colisao.contacts)
+        if (rig != null && Mathf.Abs(rig.linearVelocity.y) < 0.05f)
         {
-            if (contato.normal.y > 0.5f)
-                noChao = true;
+            noChao = true;
         }
     }
 
     void OnTriggerEnter2D(Collider2D obj)
     {
-        if (GameManager.instancia == null) return;
+        if (GameManager.instancia == null)
+        {
+            return;
+        }
 
-        if (obj.CompareTag("Checkpoint"))
+        if (obj.gameObject.tag == "Checkpoint")
+        {
             GameManager.instancia.SalvarCheckpoint(obj.transform.position);
+        }
 
-        if (obj.CompareTag("Perigo"))
+        if (obj.gameObject.tag == "Perigo")
+        {
             GameManager.instancia.Morrer();
+        }
     }
 }
